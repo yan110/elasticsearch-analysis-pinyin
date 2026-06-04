@@ -167,8 +167,10 @@ public class PinyinAlphabetTokenizer {
 
     private PinyinAlphabetDict() {
         InputStream in = PinyinAlphabetDict.class.getResourceAsStream(fileName);
-        BufferedReader reader = new BufferedReader(new InputStreamReader(in));
-        try {
+        if (in == null) {
+            throw new RuntimeException("Pinyin dictionary resource not found: " + fileName);
+        }
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
             String line;
             while (null != (line = reader.readLine())) {
                 if (line.trim().length() > 0) {
@@ -176,12 +178,7 @@ public class PinyinAlphabetTokenizer {
                 }
             }
         } catch (Exception ex) {
-            throw new RuntimeException("read pinyin dic error.", ex);
-        } finally {
-            try {
-                reader.close();
-            } catch (Exception ignored) {
-            }
+            throw new RuntimeException("Failed to read pinyin dictionary: " + fileName, ex);
         }
     }
 
