@@ -18,6 +18,7 @@ public class PinyinTokenizer extends Tokenizer {
 
 
     private static final int DEFAULT_BUFFER_SIZE = 256;
+    private static final int MAX_INPUT_LENGTH = 1024 * 1024;
     private final CharTermAttribute termAtt = addAttribute(CharTermAttribute.class);
     private boolean done = false;
     private boolean processedCandidate = false;
@@ -144,6 +145,9 @@ public class PinyinTokenizer extends Tokenizer {
                     final int length = input.read(buffer, upto, buffer.length - upto);
                     if (length == -1) break;
                     upto += length;
+                    if (upto > MAX_INPUT_LENGTH) {
+                        throw new IOException("input exceeds maximum allowed length of " + MAX_INPUT_LENGTH + " characters");
+                    }
                     if (upto == buffer.length)
                         buffer = termAtt.resizeBuffer(1 + buffer.length);
                 }

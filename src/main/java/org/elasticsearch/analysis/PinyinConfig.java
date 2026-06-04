@@ -35,7 +35,8 @@ public class PinyinConfig {
         this.keepNoneChineseTogether=settings.getAsBoolean("keep_none_chinese_together",true);
         this.noneChinesePinyinTokenize =settings.getAsBoolean("none_chinese_pinyin_tokenize",true);
         this.keepOriginal=settings.getAsBoolean("keep_original", false);
-        this.LimitFirstLetterLength=settings.getAsInt("limit_first_letter_length", 16);
+        int rawLimit = settings.getAsInt("limit_first_letter_length", 16);
+        this.LimitFirstLetterLength = Math.max(0, rawLimit);
         this.lowercase=settings.getAsBoolean("lowercase", true);
         this.trimWhitespace=settings.getAsBoolean("trim_whitespace", true);
         this.keepNoneChineseInFirstLetter =settings.getAsBoolean("keep_none_chinese_in_first_letter", true);
