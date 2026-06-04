@@ -97,7 +97,7 @@ public class PinyinTokenFilter extends TokenFilter {
             }
 
             List<String> pinyinList = Pinyin.pinyin(source);
-            if (pinyinList.size() == 0) return false;
+            if (pinyinList == null || pinyinList.size() == 0) return false;
 
             StringBuilder buff = new StringBuilder();
             int buffStartPosition = 0;

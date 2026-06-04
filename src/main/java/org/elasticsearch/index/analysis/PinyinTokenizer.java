@@ -151,7 +151,7 @@ public class PinyinTokenizer extends Tokenizer {
                 source = termAtt.toString();
 
                 List<String> pinyinList = Pinyin.pinyin(source);
-                if (pinyinList.size() == 0) return false;
+                if (pinyinList == null || pinyinList.size() == 0) return false;
 
                 StringBuilder buff = new StringBuilder();
                 int buffStartPosition = 0;
@@ -305,6 +305,7 @@ public class PinyinTokenizer extends Tokenizer {
         this.processedFirstLetter = false;
         this.processedFullPinyinLetter = false;
         this.processedOriginal = false;
+        this.processedSortCandidate = false;
         firstLetters.setLength(0);
         fullPinyinLetters.setLength(0);
         termsFilter.clear();
